@@ -57,7 +57,7 @@ Si `TYPE_PASSERELLE` est égal à `SERIALIZATION`, l'application utilise Seriali
 
 L'implémentation Serialization se trouve dans la classe `serialisation.Serialization` et elle est appelée par la classe `Passerelle` qui est instanciée dans la classe `GestionPersonnel`.
 
-## Utilisation
+## Fonctionnement
 
 Lorsque l'application démarre, la méthode `getGestionPersonnel` de la classe `GestionPersonnel` est appelée pour récupérer l'unique instance de cette classe. Si cette instance n'existe pas encore, la méthode utilise la classe `Passerelle` pour récupérer l'instance existante (si elle existe) ou pour créer une nouvelle instance en utilisant soit JDBC, soit Serialization. 
 
