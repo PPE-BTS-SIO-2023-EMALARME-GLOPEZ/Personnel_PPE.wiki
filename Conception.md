@@ -41,4 +41,25 @@ Pour utiliser la classe `GestionPersonnel`, il suffit d'appeler la méthode stat
 ```java
 GestionPersonnel gestionPersonnel = GestionPersonnel.getGestionPersonnel();
 ```
+# Utilisation de JDBC ou Serialization pour stocker les données
+
+L'application utilise une architecture qui permet de stocker les données soit avec JDBC (Java Database Connectivity), soit avec Serialization. Le choix du mode de stockage est déterminé par une variable statique `TYPE_PASSERELLE` dans la classe `GestionPersonnel`.
+
+## JDBC
+
+Si `TYPE_PASSERELLE` est égal à 2, l'application utilise JDBC pour stocker les données. JDBC est une API Java qui permet d'accéder à une base de données relationnelle. Dans le cas de cette application, la base de données utilisée est une base de données MySQL. 
+
+L'implémentation JDBC se trouve dans la classe `jdbc.JDBC` et elle est appelée par la classe `Passerelle` qui est instanciée dans la classe `GestionPersonnel`.
+
+## Serialization
+
+Si `TYPE_PASSERELLE` est égal à 1, l'application utilise Serialization pour stocker les données. Serialization est un mécanisme Java qui permet de convertir des objets Java en une séquence d'octets, qui peuvent ensuite être stockés dans un fichier ou transférés sur un réseau.
+
+L'implémentation Serialization se trouve dans la classe `serialisation.Serialization` et elle est appelée par la classe `Passerelle` qui est instanciée dans la classe `GestionPersonnel`.
+
+## Utilisation
+
+Lorsque l'application démarre, la méthode `getGestionPersonnel` de la classe `GestionPersonnel` est appelée pour récupérer l'unique instance de cette classe. Si cette instance n'existe pas encore, la méthode utilise la classe `Passerelle` pour récupérer l'instance existante (si elle existe) ou pour créer une nouvelle instance en utilisant soit JDBC, soit Serialization. 
+
+L'utilisation de JDBC ou Serialization pour stocker les données dépend donc du choix de la valeur de la variable statique `TYPE_PASSERELLE` dans la classe `GestionPersonnel`.
 
