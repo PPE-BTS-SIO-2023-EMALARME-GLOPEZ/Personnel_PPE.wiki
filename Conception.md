@@ -47,13 +47,13 @@ L'application utilise une architecture qui permet de stocker les données soit a
 
 ## JDBC
 
-Si `TYPE_PASSERELLE` est égal à 2, l'application utilise JDBC pour stocker les données. JDBC est une API Java qui permet d'accéder à une base de données relationnelle. Dans le cas de cette application, la base de données utilisée est une base de données MySQL. 
+Si `TYPE_PASSERELLE` est égal à `JDBC`, l'application utilise JDBC pour stocker les données. JDBC est une API Java qui permet d'accéder à une base de données relationnelle. Dans le cas de cette application, la base de données utilisée est une base de données MySQL. 
 
 L'implémentation JDBC se trouve dans la classe `jdbc.JDBC` et elle est appelée par la classe `Passerelle` qui est instanciée dans la classe `GestionPersonnel`.
 
 ## Serialization
 
-Si `TYPE_PASSERELLE` est égal à 1, l'application utilise Serialization pour stocker les données. Serialization est un mécanisme Java qui permet de convertir des objets Java en une séquence d'octets, qui peuvent ensuite être stockés dans un fichier ou transférés sur un réseau.
+Si `TYPE_PASSERELLE` est égal à `SERIALIZATION`, l'application utilise Serialization pour stocker les données. Serialization est un mécanisme Java qui permet de convertir des objets Java en une séquence d'octets, qui peuvent ensuite être stockés dans un fichier ou transférés sur un réseau.
 
 L'implémentation Serialization se trouve dans la classe `serialisation.Serialization` et elle est appelée par la classe `Passerelle` qui est instanciée dans la classe `GestionPersonnel`.
 
